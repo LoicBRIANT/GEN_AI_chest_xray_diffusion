@@ -1,0 +1,10 @@
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24
+pillow>=10.0
+matplotlib>=3.7
+tqdm>=4.65
+pyyaml>=6.0
+torchmetrics[image]>=1.2.0     # pour FID
+ipykernel>=6.25                # pour les notebooks
+ipywidgets>=8.0

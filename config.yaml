@@ -1,0 +1,49 @@
+# Configuration centralisee pour l'entrainement.
+# Charge par train.py et par les notebooks.
+
+seed: 42
+
+paths:
+  data_root: "./data/chest_xray"
+  checkpoints: "./modele/checkpoints"
+  graphes: "./eval/graphes"
+
+data:
+  image_size: 128
+  in_channels: 1
+  num_classes: 2
+  batch_size: 16
+  num_workers: 2
+  pin_memory: true
+
+model:
+  base_channels: 96
+  channel_mults: [1, 2, 2, 4]
+  num_res_blocks: 2
+  attn_resolutions: [16, 8]
+  time_emb_dim: 128
+  dropout: 0.1
+
+diffusion:
+  timesteps: 1000
+  schedule: "cosine"
+
+training:
+  epochs: 50
+  lr: 2.0e-4
+  weight_decay: 0.0
+  grad_clip: 1.0
+  warmup_steps: 500
+  ema_decay: 0.9999
+  cfg_label_drop_prob: 0.1
+  amp: true
+  sample_every_epochs: 5
+  save_every_epochs: 5
+  log_every_steps: 50
+
+sampling:
+  num_samples: 32
+  ddim_steps: 50
+  ddim_eta: 0.0
+  cfg_scale: 2.0
+  default_class: 0
