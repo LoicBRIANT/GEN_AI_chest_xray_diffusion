@@ -7,7 +7,7 @@ Implementation d'un modele de diffusion pour la generation de radiographies pulm
 ## Structure
 
 ```
-chest_xray_diffusion/
+GEN_AI_chest_xray_diffusion/
 ├── data/
 │   └── chest_xray/              #Fichier de données à télécharger
 ├── eval/
